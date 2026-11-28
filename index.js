@@ -13,13 +13,16 @@ const urlRoutes = require('./routes/urlRoutes');
 const urlController = require('./controllers/urlController');
 const userRoutes = require('./routes/userRoutes');
 const cookieParser = require('cookie-parser');
+const { globalLimiter } = require('./middlewares/rateLimiter');
 
 dotenv.config();
 
 // connectDB();
 
 const app = express();
+app.set('trust proxy', 1); //for render deployemenet (because all requests are behine same proxy server (rate limiting false positive))
 
+app.use(globalLimiter);
 
 app.set('view engine', 'ejs');
 
