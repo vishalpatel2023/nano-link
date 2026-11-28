@@ -46,16 +46,57 @@
                     <button id="copyBtn" class="btn-copy">Copy 📋</button>
                 </div>
 
-                <div class="action-area">
-                    <a href="/" class="btn-secondary">← Shorten another URL</a>
-                </div>
+
+
+
+
+                <% if (locals.qrCode) { %>
+                    <div
+                        style="text-align: center; margin: 24px 0 16px 0; border-top: 1px solid #2a2a2a; padding-top: 20px;">
+                        <p style="color: #a0a0a0; font-size: 0.9rem; margin-bottom: 12px;">📱 Scan with phone or
+                            download:</p>
+                        <div
+                            style="background: white; padding: 10px; display: inline-block; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.4);">
+                            <img src="<%= qrCode %>" alt="QR Code"
+                                style="display: block; width: 150px; height: 150px;" />
+                        </div>
+                        <div style="margin-top: 12px;">
+                            <a href="<%= qrCode %>" download="qr-<%= shortCode %>.png" class="btn-copy"
+                                style="text-decoration: none; display: inline-block; padding: 7px 16px; font-size: 0.85rem;">
+                                Download QR 📥
+                            </a>
+                        </div>
+                    </div>
+                    <% } %>
+
+
+                        <div class="action-area" style="margin-top: 12px;">
+                            <a href="/" class="btn-secondary">← Shorten another URL</a>
+                        </div>
             </div>
         </div>
     </main>
 
+    <!-- QR Code Section
+    <div style="text-align: center; margin: 25px 0;">
+        <p style="color: #bbb; margin-bottom: 10px;">Scan or Share QR Code:</p>
+
+        <div style="background: white; padding: 12px; display: inline-block; border-radius: 10px;">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=<%= domain %>/<%= shortCode %>"
+                alt="QR Code" style="display: block;" />
+        </div>
+
+        <div style="margin-top: 10px;">
+            <a href="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=<%= domain %>/<%= shortCode %>"
+                target="_blank" download="qrcode.png" class="btn-copy"
+                style="text-decoration: none; display: inline-block; padding: 6px 14px; font-size: 0.9rem;">
+                Open / Download QR 📥
+            </a>
+        </div>
+    </div> -->
+
     <footer class="app-footer">
         <p>&copy; 2024 NanoLink. All rights reserved.</p>
-        <br>
         <p>Developed By Vishal😆</p>
     </footer>
 

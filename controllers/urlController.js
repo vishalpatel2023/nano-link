@@ -1,4 +1,6 @@
 const Url = require('../models/url');
+const QRCode = require('qrcode');
+
 const generateShortCode = require('../utils/generateShortCode');
 
 const { isValidUrl } = require('../utils/isValidUrl');
@@ -12,15 +14,20 @@ const createShortUrl = async (req, res) => {
         originalUrl = isValidUrl(originalUrl);
 
         if (!originalUrl) {
-            return res.status(400).json({
-                error: "Invalid URL provided. Please enter a valid website."
-            });
+            // return res.status(400).json({
+            //     error: "Invalid URL provided. Please enter a valid website."
+            // });
+            if (!originalUrl) {
+                return res.status(400).render('index', {
+                    error: "Invalid URL provided. Please enter a valid website."
+                });
+            }
         }
 
         console.log("Updated URL: ", originalUrl);
 
         // if same url exist in database just return it from there do not create new shortcode
-        const existingUrl = await Url.findOne({ originalUrl });
+        const existingUrl = await Url.findOne({ originalUrl, createdBy: req.user.id });
 
         if (existingUrl) {
             return res.render('result', {
@@ -43,12 +50,21 @@ const createShortUrl = async (req, res) => {
             createdBy: req.user.id
         });
 
+        const shortUrl = `${domain}/${shortCode}`;
+        const qrCode = await QRCode.toDataURL(shortUrl);
+
+        res.render('result', {
+            shortCode: shortCode,
+            domain: domain,
+            qrCode: qrCode //qr added
+        });
+
         // res.status(201).json(url);
         // console.log("ese dekhoooo: ",url.shortCode);
-        res.render('result', {
-            shortCode: url.shortCode,
-            domain: domain
-        });
+        // res.render('result', {
+        //     shortCode: url.shortCode,
+        //     domain: domain
+        // });
 
     } catch (error) {
         res.status(500).json({

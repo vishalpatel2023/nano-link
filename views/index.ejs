@@ -1,34 +1,40 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NanoLink | Modern URL Shortener</title>
-    
     <link rel="stylesheet" href="/index_style.css">
 </head>
+
 <body>
     <header class="app-header">
-        <a href="/" class="header-logo" style="text-decoration: none;">NanoLink</a>
+        <div class="header-left">
+            <a href="/" class="header-logo" style="text-decoration: none;">NanoLink</a>
+            <!-- <div class="header-nav-left">
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#how-it-works" class="nav-link">How it Works</a>
+            </div> -->
+        </div>
 
         <nav class="header-nav">
             <% if (locals.user) { %>
                 <div class="user-profile">
-                    <span class="user-email" style="cursor: pointer;">😎<%= user.email %></span>
-                    
-                    <a href="/dashboard" class="nav-link">Dashboard</a> 
-                    
+                    <span class="user-email" style="cursor: pointer;">😎 <%= user.email %></span>
+                    <a href="/dashboard" class="nav-link">Dashboard</a>
                     <a href="/logout" class="nav-btn logout-btn">Logout</a>
                 </div>
-            <% } else { %>
-                <a href="/login" class="nav-link">Login</a>
-                <a href="/register" class="nav-btn">Sign Up</a>
-            <% } %>
+                <% } else { %>
+                    <a href="/login" class="nav-link">Login</a>
+                    <a href="/register" class="nav-btn">Sign Up</a>
+                    <% } %>
         </nav>
     </header>
 
     <main class="main-content">
         <div class="container">
+            <!-- Hero / Shortener Card -->
             <div class="shortener-card">
                 <div class="logo-area">
                     <span class="logo-icon">🔗</span>
@@ -36,30 +42,94 @@
                     <p class="subtitle">Shorten your messy links instantly.</p>
                 </div>
 
-                <form action="/api/url/shorten" method="POST" class="shorten-form">
-                    <div class="input-group">
-                        <input
-                            type="url"
-                            name="originalUrl"
-                            placeholder="Paste your long link here (e.g., https://google.com)"
-                            required
-                            autocomplete="off"
-                        >
+                <% if (typeof error !=='undefined' && error) { %>
+                    <div
+                        style="color: #ff4d4f; background: rgba(255, 77, 79, 0.1); border: 1px solid rgba(255, 77, 79, 0.3); padding: 10px 14px; border-radius: 6px; margin-bottom: 16px; font-size: 0.9rem; text-align: center;">
+                        ⚠️ <%= error %>
+                    </div>
+                    <% } %>
+
+                        <form action="/api/url/shorten" method="POST" class="shorten-form">
+                            <div class="input-group">
+                                <input type="url" name="originalUrl"
+                                    placeholder="Paste your long link here (e.g., https://google.com)" required
+                                    autocomplete="off">
+                            </div>
+
+                            <button type="submit" class="btn-submit">
+                                Shorten Link <span>⚡</span>
+                            </button>
+                        </form>
+            </div>
+
+            <!-- Features Section -->
+            <section id="features" class="landing-section">
+                <div class="section-heading">
+                    <h2>Powerful features for your links</h2>
+                    <p>Everything you need to create, manage, and share short URLs.</p>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <h3>Ultra-Fast Redirects</h3>
+                        <p>Optimized Base62 short hashes ensure instant, seamless redirection without any delay.</p>
                     </div>
 
-                    <button type="submit" class="btn-submit">
-                        Shorten Link <span>⚡</span>
-                    </button>
-                </form>
-            </div>
+                    <div class="feature-card">
+                        <h3>Instant QR Codes</h3>
+                        <p>Generate clean, scannable QR codes for every link with a one-click download option.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>Click Analytics</h3>
+                        <p>Monitor real-time click metrics, referrers, and device breakdown directly in your dashboard.
+                        </p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>Rate Limited & Safe</h3>
+                        <p>Built-in abuse prevention and rate limiting to keep your links protected against spam.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- How It Works Section -->
+            <section id="how-it-works" class="landing-section">
+                <div class="section-heading">
+                    <h2>How it works in 3 easy steps</h2>
+                    <p>Shorten and track any URL in seconds.</p>
+                </div>
+
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-badge">1</div>
+                        <h3>Paste Long URL</h3>
+                        <p>Enter any valid website destination link into the shortener box above.</p>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-badge">2</div>
+                        <h3>Generate Link & QR</h3>
+                        <p>NanoLink instantly creates a unique short link and companion QR code.</p>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-badge">3</div>
+                        <h3>Share & Track</h3>
+                        <p>Distribute your link anywhere and monitor user clicks from your dashboard.</p>
+                    </div>
+                </div>
+            </section>
         </div>
     </main>
 
     <footer class="app-footer">
-        <p>&copy; 2024 SnapLink. All rights reserved.</p>
-        <br>
+        <div class="footer-status">
+            <span class="status-dot"></span> System Status: All Systems Operational
+        </div>
+        <p>&copy; 2024 NanoLink. All rights reserved.</p>
         <p>Developed By Vishal😆</p>
     </footer>
-
 </body>
+
 </html>
