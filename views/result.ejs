@@ -11,19 +11,25 @@
 <body>
 
     <header class="app-header">
-        <div class="header-logo">
-            <a href="/" style="text-decoration: none; color: white;">NanoLink</a>
+        <div class="header-left">
+            <a href="/" class="header-logo" style="text-decoration: none;">NanoLink</a>
+            <div class="header-nav-left">
+                <a href="/#features" class="nav-link">Features</a>
+                <a href="/#how-it-works" class="nav-link">How it Works</a>
+            </div>
         </div>
+
         <nav class="header-nav">
             <% if (locals.user) { %>
-                <span class="nav-link" style="cursor: default;">👤 <%= user.email %></span>
-                <a href="/dashboard" class="nav-link">Dashboard</a>
-                <a href="/logout" class="nav-btn"
-                    style="background-color: #ff4d4d; color: white; border: none;">Logout</a>
-                <% } else { %>
-                    <a href="/login" class="nav-link">Login</a>
-                    <a href="/register" class="nav-btn">Sign Up</a>
-                    <% } %>
+                <div class="user-profile">
+                    <span class="user-email" style="cursor: pointer;">😎 <%= user.email %></span>
+                    <a href="/dashboard" class="nav-link">Dashboard</a>
+                    <a href="/logout" class="nav-btn logout-btn">Logout</a>
+                </div>
+            <% } else { %>
+                <a href="/login" class="nav-link">Login</a>
+                <a href="/register" class="nav-btn">Sign Up</a>
+            <% } %>
         </nav>
     </header>
 
@@ -74,28 +80,71 @@
                             <a href="/" class="btn-secondary">← Shorten another URL</a>
                         </div>
             </div>
+
+            <!-- Features Section -->
+            <section id="features" class="landing-section">
+                <div class="section-heading">
+                    <h2>Powerful features for your links</h2>
+                    <p>Everything you need to create, manage, and share short URLs.</p>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <h3>Ultra-Fast Redirects</h3>
+                        <p>Optimized Base62 short hashes ensure instant, seamless redirection without any delay.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>Instant QR Codes</h3>
+                        <p>Generate clean, scannable QR codes for every link with a one-click download option.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>Click Analytics</h3>
+                        <p>Monitor real-time click metrics, referrers, and device breakdown directly in your dashboard.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>Rate Limited & Safe</h3>
+                        <p>Built-in abuse prevention and rate limiting to keep your links protected against spam.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- How It Works Section -->
+            <section id="how-it-works" class="landing-section">
+                <div class="section-heading">
+                    <h2>How it works in 3 easy steps</h2>
+                    <p>Shorten and track any URL in seconds.</p>
+                </div>
+
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-badge">1</div>
+                        <h3>Paste Long URL</h3>
+                        <p>Enter any valid website destination link into the shortener box above.</p>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-badge">2</div>
+                        <h3>Generate Link & QR</h3>
+                        <p>NanoLink instantly creates a unique short link and companion QR code.</p>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-badge">3</div>
+                        <h3>Share & Track</h3>
+                        <p>Distribute your link anywhere and monitor user clicks from your dashboard.</p>
+                    </div>
+                </div>
+            </section>
         </div>
     </main>
 
-    <!-- QR Code Section
-    <div style="text-align: center; margin: 25px 0;">
-        <p style="color: #bbb; margin-bottom: 10px;">Scan or Share QR Code:</p>
-
-        <div style="background: white; padding: 12px; display: inline-block; border-radius: 10px;">
-            <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=<%= domain %>/<%= shortCode %>"
-                alt="QR Code" style="display: block;" />
-        </div>
-
-        <div style="margin-top: 10px;">
-            <a href="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=<%= domain %>/<%= shortCode %>"
-                target="_blank" download="qrcode.png" class="btn-copy"
-                style="text-decoration: none; display: inline-block; padding: 6px 14px; font-size: 0.9rem;">
-                Open / Download QR 📥
-            </a>
-        </div>
-    </div> -->
-
     <footer class="app-footer">
+        <div class="footer-status">
+            <span class="status-dot"></span> System Status: All Systems Operational
+        </div>
         <p>&copy; 2024 NanoLink. All rights reserved.</p>
         <p>Developed By Vishal😆</p>
     </footer>
