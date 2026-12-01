@@ -9,7 +9,8 @@ const createShortUrl = async (req, res) => {
     try {
         const domain = `${req.protocol}://${req.get('host')}`;
 
-        let { originalUrl } = req.body;
+        let { originalUrl, customCode } = req.body;
+        customCode = customCode ? customCode.trim() : '';
 
         originalUrl = isValidUrl(originalUrl);
 
@@ -26,8 +27,31 @@ const createShortUrl = async (req, res) => {
 
         console.log("Updated URL: ", originalUrl);
 
+        if (customCode) {
+            if (!/^[a-zA-Z0-9_-]{3,30}$/.test(customCode)) {
+                return res.status(400).render('index', {
+                    error: "Custom alias must be 3-30 characters (letters, numbers, - or _)."
+                });
+            }
+
+            // avoid conflict with app routes
+            const reserved = ['login', 'register', 'logout', 'dashboard', 'analytics', 'delete', 'api'];
+            if (reserved.includes(customCode.toLowerCase())) {
+                return res.status(400).render('index', {
+                    error: "That alias is reserved. Try another one."
+                });
+            }
+
+            const existingAlias = await Url.findOne({ shortCode: customCode });
+            if (existingAlias) {
+                return res.status(409).render('index', {
+                    error: "This custom alias is already taken."
+                });
+            }
+        }
+
         // if same url exist in database just return it from there do not create new shortcode
-        const existingUrl = await Url.findOne({ originalUrl, createdBy: req.user.id });
+        const existingUrl = !customCode ? await Url.findOne({ originalUrl, createdBy: req.user.id }) : null;
 
         if (existingUrl) {
             return res.render('result', {
@@ -36,11 +60,13 @@ const createShortUrl = async (req, res) => {
             });
         }
 
-        let shortCode;
+        let shortCode = customCode;
 
-        do {
-            shortCode = generateShortCode();
-        } while (await Url.findOne({ shortCode }));
+        if (!shortCode) {
+            do {
+                shortCode = generateShortCode();
+            } while (await Url.findOne({ shortCode }));
+        }
 
         // console.log("Updated URL: ",shortCode);
 
@@ -67,6 +93,11 @@ const createShortUrl = async (req, res) => {
         // });
 
     } catch (error) {
+        if (error.code === 11000) {
+            return res.status(409).render('index', {
+                error: "This custom alias is already taken."
+            });
+        }
         res.status(500).json({
             message: error.message
         });

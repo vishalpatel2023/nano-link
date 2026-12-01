@@ -56,6 +56,19 @@
                                     autocomplete="off">
                             </div>
 
+                            <label
+                                style="display: flex; align-items: center; gap: 8px; color: #b0b0b0; font-size: 0.95rem; cursor: pointer; text-align: left;">
+                                <input type="checkbox" id="customAliasToggle"
+                                    style="width: 16px; height: 16px; cursor: pointer; accent-color: #ffffff;">
+                                Use Custom alias
+                            </label>
+
+                            <div class="input-group" id="customAliasBox" style="display: none;">
+                                <input type="text" id="customCodeInput" name="customCode"
+                                    placeholder="Custom alias (e.g. my-link)" pattern="[a-zA-Z0-9_-]{3,30}"
+                                    title="3-30 characters: letters, numbers, - or _" autocomplete="off">
+                            </div>
+
                             <button type="submit" class="btn-submit">
                                 Shorten Link <span>⚡</span>
                             </button>
@@ -130,6 +143,22 @@
         <p>&copy; 2024 NanoLink. All rights reserved.</p>
         <p>Developed By Vishal😆</p>
     </footer>
+
+    <script>
+        const customAliasToggle = document.getElementById('customAliasToggle');
+        const customAliasBox = document.getElementById('customAliasBox');
+        const customCodeInput = document.getElementById('customCodeInput');
+
+        customAliasToggle.addEventListener('change', () => {
+            if (customAliasToggle.checked) {
+                customAliasBox.style.display = 'block';
+                customCodeInput.focus();
+            } else {
+                customAliasBox.style.display = 'none';
+                customCodeInput.value = '';
+            }
+        });
+    </script>
 </body>
 
 </html>
